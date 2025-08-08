@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modifying Styles</title>
+  <style>
+    #box { 
+    width: 100px;
+     height: 100px;
+      background: gray;
+       margin: 10px; 
+    }
+    #card { 
+    width: 150px; 
+    height: 100px;
+    background: rgb(223, 223, 15);
+    }
+    #hiddenPara { 
+    display: none;
+    }
+    #moveBox { 
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: green; 
+    }
+    img { 
+    width: 100px;
+    transition: transform 0.5s;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="colorDiv">Background Color</div>
+  <h1 id="heading">Heading</h1>
+  <section id="mySection">This section will be hidden</section>
+  <p id="hiddenPara">This paragraph is hidden initially</p>
+  <div id="borderDiv">Border Example</div>
+  <button onclick="toggleVisibility()">Toggle Box Visibility</button>
+  <div id="toggleBox" style="display: block;">Togglable Box</div>
+  <p>Paragraph 1</p>
+  <p>Paragraph 2</p>
+  <div id="card">Card Element</div>
+  <img id="rotateImage" src="./Spiderman.webp" alt="Image">
+  <div id="moveBox">Move Me</div>
+
+  <script>
+    // Task 11.
+    document.getElementById("colorDiv").style.backgroundColor = "lightblue";
+
+    // Task12. 
+    document.getElementById("heading").style.fontSize = "32px";
+
+    // Task 13.
+    document.getElementById("mySection").style.display = "none";
+
+    // Task 14. 
+    document.getElementById("hiddenPara").style.display = "block";
+
+    // Task 15.
+    document.getElementById("borderDiv").style.border = "2px solid red";
+    
+    // Task 16.
+    function toggleVisibility() {
+      const box = document.getElementById("toggleBox");
+      box.style.display = (box.style.display === "none") ? "block" : "none";
+    }
+
+    // Task17.
+    document.querySelectorAll("p").forEach(p => {
+      p.style.color = "blue";
+    });
+
+    // Task 18.
+    const card = document.getElementById("card");
+    card.style.padding = "20px";
+    card.style.margin = "20px";
+
+    // Task 19.
+    document.getElementById("rotateImage").style.transform = "rotate(10deg)";
+
+    // Task 20.
+    const moveBox = document.getElementById("moveBox");
+    moveBox.style.left = "20px";
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Class Manipulation</title>
+  <style>
+    .active { background-color: lightgreen; }
+    .error { border: 2px solid red; }
+    .dark-mode { background-color: #222; color: white; }
+    .btn { padding: 10px; }
+    .btn-primary { background-color: blue; color: white; }
+    .list-item { font-style: italic; }
+    .highlight { border: 2px solid gold; }
+    .hidden { display: none; }
+    .open { display: block; }
+    .close { display: none; }
+    .hovered { background-color: yellow; }
+    body { transition: background 0.3s, color 0.3s; }
+    #modal { width: 200px; height: 100px; background: lightgray; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Buttons & Inputs -->
+  <button id="clickBtn">Click Me</button><br><br>
+  <input id="formField" class="error" placeholder="Type 'valid'" /><br><br>
+  <button id="toggleDark">Toggle Dark Mode</button><br><br>
+  <div id="checkElement" class="selected">Check Me</div><br>
+  <button id="addBtnClasses">Add Button Classes</button><br><br>
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul><br>
+  <div id="card">Card</div><br>
+  <p>Paragraph 1</p>
+  <p>Paragraph 2</p><br>
+  <button id="toggleModal">Toggle Modal</button>
+  <div id="modal" class="close">Modal Content</div><br>
+  <div id="hoverBox" style="width:100px;height:50px;background:#ccc;">Hover Me</div>
+
+  <script>
+    // Task 21.
+    document.getElementById("clickBtn").addEventListener("click", function() {
+      this.classList.add("active");
+    });
+
+    // Task 22.
+    document.getElementById("formField").addEventListener("input", function() {
+      if (this.value.toLowerCase() === "valid") {
+        this.classList.remove("error");
+      }
+    });
+
+    // Task 23.
+    document.getElementById("toggleDark").addEventListener("click", function() {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    // Task 24.
+    const checkEl = document.getElementById("checkElement");
+    console.log("Has 'selected'? ", checkEl.classList.contains("selected"));
+
+    // Task 25.
+    document.getElementById("addBtnClasses").addEventListener("click", function() {
+      this.classList.add("btn", "btn-primary");
+    });
+
+    // Task 26.
+    document.querySelectorAll("li").forEach(li => li.classList.add("list-item"));
+
+    // Task 27.
+    function toggleHighlight() {
+      document.getElementById("card").classList.toggle("highlight");
+    }
+    document.getElementById("card").addEventListener("click", toggleHighlight);
+
+    // Task 28.
+    const allParagraphs = document.querySelectorAll("p");
+    allParagraphs.forEach(p => p.classList.add("hidden"));
+    setTimeout(() => {
+      allParagraphs.forEach(p => p.classList.remove("hidden"));
+    }, 2000);
+
+    // Task 29.
+    document.getElementById("toggleModal").addEventListener("click", function() {
+      const modal = document.getElementById("modal");
+      if (modal.classList.contains("open")) {
+        modal.classList.remove("open");
+        modal.classList.add("close");
+      } else {
+        modal.classList.remove("close");
+        modal.classList.add("open");
+      }
+    });
+
+    // Task 30.
+    const hoverBox = document.getElementById("hoverBox");
+    hoverBox.addEventListener("mouseover", () => hoverBox.classList.add("hovered"));
+    hoverBox.addEventListener("mouseout", () => hoverBox.classList.remove("hovered"));
+  </script>
+
+</body>
+</html>

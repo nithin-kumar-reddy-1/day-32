@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attribute Manipulation</title>
+</head>
+<body>
+
+  <a id="link" href="https://www.google.com/">Link</a><br><br>
+  <img id="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXrtzqk7PXUYxJ5gP9WECJu5P9Q3KGRBcrQm-aO41ZcTBLMtkZlmA8Su0&s" alt="Sample Image"><br><br>
+  <div id="box">This is a div</div><br><br>
+  <input id="inputField" required><br><br>
+
+  <script>
+    // Task 1.
+    const link = document.getElementById("link");
+    console.log("Link href:", link.getAttribute("href"));
+
+    // Task2.
+    const image = document.getElementById("image");
+    console.log("Image src:", image.getAttribute("src"));
+
+    // Task3.
+    link.setAttribute("href", "https://swpa-intern-dashboard.netlify.app/tasks");
+
+    // Task4.
+    image.setAttribute("src", "Google.webp");
+
+    // Task5.
+    const box = document.getElementById("box");
+    box.setAttribute("data-id", "12345");
+
+    // Task6.
+    const allLinks = document.querySelectorAll("a");
+    allLinks.forEach(a => a.setAttribute("target", "_blank"));
+
+    // Task7.
+    const input = document.getElementById("inputField");
+    console.log("Input is required:", input.getAttribute("required") !== null);
+
+    // Task8.
+    image.removeAttribute("alt");
+
+    // Task9.
+    input.setAttribute("placeholder", "Enter your name");
+
+    // Task10.
+    const newElement = document.createElement("p");
+    newElement.setAttribute("id", "newPara");
+    newElement.innerText = "This is a new paragraph.";
+    document.body.appendChild(newElement);
+  </script>
+
+</body>
+</html>
